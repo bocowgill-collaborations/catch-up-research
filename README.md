@@ -131,7 +131,7 @@ shared research effort, and the author list should grow with the project.
 
 ```bibtex
 @misc{cowgill2026catchup,
-  author       = {Cowgill, Bo},
+  author       = {Cowgill, Bo and Suskovic Stipanovic, Fran},
   title        = {{Catch-Up Research Repository}},
   year         = {2026},
   howpublished = {GitHub repository},

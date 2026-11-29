@@ -2,6 +2,8 @@
 
 The universal conjecture is **open**. These are results about its rules, intermediate positions, and proposed proof methods. Every formal statement is in the linked Lean file; its hypotheses matter.
 
+Fran Suskovic Stipanovic's [one-hole interval note](one-hole-intervals.md) gives a paper proof that taking 2 after the opening moves 1 and $b$ is safe above an explicit bound. It also records two reductions for smaller replies and provides reproducible exact computations on 116 one-hole positions.
+
 The later [maximum-reply companion recovery](reply-maximum-companion.md), CU-R001,
 adds two ordinary kernel-proved theorems. They require every smaller pair-deletion
 position below the maximum to be nonempty and catchable. Original compiled terms
