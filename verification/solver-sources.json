@@ -1,6 +1,6 @@
 {
   "audit_date": "2026-10-23",
-  "assurance": "Experimental C++/Python implementations, not Lean-certified checkers or premises of the existing proofs.",
+  "assurance": "Experimental C++/Python implementations, not Lean-certified checkers or premises of the existing proofs. The separately dated one-hole JavaScript verifiers check finite outcomes.",
   "sources": [
     {
       "path": "computation/experiments/seven_pairs/slots.hpp",
@@ -157,6 +157,22 @@
     ]
   },
   "adapters": [
+    {
+      "path": "computation/experiments/one_hole/alternate-deficit.mjs",
+      "sha256": "22e6f43944ecbec6072c27fdaf592fb9423a2c4e063cfeefe705842f027cf9b2",
+      "bytes": 7391,
+      "author": "Fran Suskovic Stipanovic",
+      "date": "2026-11-29",
+      "purpose": "Exact parity-matched deficit checks for 116 one-hole positions through N=32, with a whole-turn cross-check."
+    },
+    {
+      "path": "computation/experiments/one_hole/one-hole-check.mjs",
+      "sha256": "fac135e8423f58c26181be255d09a30482dba31f29962f1c3162462c552530c5",
+      "bytes": 5195,
+      "author": "Fran Suskovic Stipanovic",
+      "date": "2026-11-29",
+      "purpose": "Exact evaluation of taking 2 after 1,b for 126 eligible pairs through N=24, and a finite check of the pair bound."
+    },
     {
       "path": "computation/experiments/run.py",
       "sha256": "d0f24ce15fca0e76cd711e41060eda38cb60688f13338967d45733808b6beeee",
