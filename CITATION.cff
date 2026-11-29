@@ -10,12 +10,16 @@ title: "Catch-Up Research Repository"
 authors:
   - family-names: "Cowgill"
     given-names: "Bo"
+  - family-names: "Suskovic Stipanovic"
+    given-names: "Fran"
 url: "https://github.com/bocowgill-collaborations/catch-up-research"
 preferred-citation:
   type: generic
   authors:
     - family-names: "Cowgill"
       given-names: "Bo"
+    - family-names: "Suskovic Stipanovic"
+      given-names: "Fran"
   title: "Catch-Up Research Repository"
   year: 2026
   medium: "GitHub repository"
