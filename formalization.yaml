@@ -1,0 +1,112 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Two nonloss theorems for near-largest replies in Catch-Up"
+  description: >-
+    Consider Catch-Up with counters 1 through N. If the first player opens with
+    1 and the second player replies by taking the fourth-largest counter, the
+    first player can avoid losing for every N at least 15. The same holds for
+    the fifth-largest reply for every N at least 23. These results cover two
+    families of intermediate positions in the pair-deletion approach to the
+    interval Catch-Up conjecture. The proofs use exact-sum exchanges and
+    reductions to residual games.
+  authors: ["Bo Cowgill"]
+  responsible_maintainers: ["Bo Cowgill"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["91A46"]
+
+sources:
+  - title: "Catch-Up: A Game in Which the Lead Alternates"
+    authors: ["Aaron Isaksen", "Mehmet Ismail", "Steven J. Brams", "Andy Nealen"]
+    id: "https://www.nealen.net/papers/catch-up-a-game-in-which-the-lead-alternates-2015.pdf"
+    location: "Game & Puzzle Design 1(2), 38–49 (2015)"
+    type: "paper"
+    relationship: "background"
+    note: "Introduces the game, its rules, and the interval conjecture."
+  - title: "Lower-ray endpoint results"
+    authors: ["Bo Cowgill"]
+    id: "https://github.com/bocowgill-collaborations/catch-up-research/blob/b0853b4e71d240ed539855cbaf91da7855a4685f/results/lower-ray-endpoints.md"
+    location: "Fourth-from-top and fifth-from-top rows in the endpoint table"
+    type: "other"
+    relationship: "adapts"
+    note: "Records the two nonloss results and their exact ranges before the Lean 4.35 port."
+
+related_formalizations:
+  - id: "https://github.com/bocowgill-collaborations/catch-up-research/tree/b0853b4e71d240ed539855cbaf91da7855a4685f/CatchUp"
+    relationship: "adapts"
+    note: "Earlier Lean development. This project contains its ported proof modules."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/Paper/CatchUpConjecture.lean"
+    relationship: "builds-on"
+    note: "Provides the score-based game evaluator used in Challenge.lean."
+
+status:
+  scope: >-
+    The two targets concern the position after the opening pick and the specified
+    one-pick reply. Each proves nonloss for the first player at the time of their
+    next pick. The full lower ray and the interval draw conjecture remain open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "CatchUp.fourth_from_top_nonloss"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "CatchUp.fifth_from_top_nonloss"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex and proof/search agents assisted with the original Catch-Up
+        campaign, including experiments, Lean proofs, and verification.
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex ported the proof modules to Lean 4.35.0, wrote the independent
+        Challenge and the score-based wrappers, ran Lean and Comparator,
+        and prepared the submission metadata.
+  notes: "Historical model versions and budgets are unrecorded."
+
+fidelity:
+  divergences: >-
+    The evaluator uses the first player's perspective after the reply.
+    Subtracting the first player's score from both scores gives 0 and b - 1.
+    The challenge uses these normalized scores and the same rule for when a
+    turn ends as the source evaluator. Each bound applies at every size in its
+    stated range. The reported outcomes may be wins or draws.
+
+review:
+  status: "unchecked"
+  notes: >-
+    The port has a warning-strict Lean 4.35.0 Solution build. Both selected
+    declarations use only the three listed standard axioms. Comparator checked
+    the Challenge and Solution exports with Lean, NanoDa, and con-ron on macOS
+    in local-export mode with Comparator's sandbox disabled.
+
+alignment:
+  namespace: "CatchUp"
+  statements:
+    - source: "Lower-ray endpoint results, fourth-from-top case with N at least 15"
+      lean: "CatchUp.fourth_from_top_nonloss"
+      module: "Solution"
+      status: "proved"
+    - source: "Lower-ray endpoint results, fifth-from-top case with N at least 23"
+      lean: "CatchUp.fifth_from_top_nonloss"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  The game evaluator comes from Formal Conjectures. The development uses Lean
+  and Mathlib. The original source authors and notices are credited in NOTICE
+  and the proof files.

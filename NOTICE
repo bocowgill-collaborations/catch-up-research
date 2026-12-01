@@ -1,0 +1,10 @@
+Catch-Up Research
+
+The proof modules are adapted from Bo Cowgill's Catch-Up Research development
+at b0853b4e71d240ed539855cbaf91da7855a4685f. The score-based Catch-Up evaluator
+is derived from Google DeepMind Formal Conjectures under Apache 2.0. The
+original notices are retained in the source files.
+
+Game: Aaron Isaksen, Mehmet Ismail, Steven J. Brams, Andy Nealen,
+Catch-Up: A Game in Which the Lead Alternates, Game & Puzzle Design 1(2),
+38–49 (2015).
