@@ -1,0 +1,18 @@
+name: Catch-Up Palomar preflight
+on:
+  push:
+    branches:
+      - codex/palomar-catch-up-preflight
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: bocowgill-collaborations/catch-up-research
+      commit: 5483748e6fc0bdfd8f1cc79339cb5633ee8147e3
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: catchup00001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
